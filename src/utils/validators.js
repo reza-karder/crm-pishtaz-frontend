@@ -41,7 +41,6 @@ const customerProductSchema = yup.object({
 	intetionScore: yup.number().oneOf([1, 2, 3, 4, 5]),
 	quantity: yup
 		.number()
-		.required("تعداد الزامی است")
 		.min(1, "تعداد نمی تواند کمتر از ۱ باشد")
 		.integer("تعداد باید عدد صحیح باشد"),
 });

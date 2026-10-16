@@ -31,7 +31,6 @@ function ProductForm({ productForm, setActiveTabId, activeTabId, products }) {
 				<FormField
 					id="quantity"
 					label="تعداد"
-          required
 					error={getErrorMessage("quantity")}
 					className={styles.quantity_field}
 				>

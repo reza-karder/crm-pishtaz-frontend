@@ -13,7 +13,7 @@ function ProductCard({ product }) {
 		<div className={clsx(styles.product, isPurchased ? styles.purchased : styles.potential)}>
 			<div className={styles.product__info}>
 				<p className={styles.info__title}>{title}</p>
-				<Badge color="primary">{quantity} تعداد</Badge>
+				{quantity && <Badge color="primary">{quantity} تعداد</Badge>}
 			</div>
 			<div className={styles.product__details}>
 				{isPurchased && price && <Badge color="mute">{price.toLocaleString()} ریال</Badge>}
