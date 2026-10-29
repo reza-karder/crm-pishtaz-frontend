@@ -10,7 +10,7 @@ const INITIAL_FORM_DATA = {
 	notes: "",
 };
 
-function CallModal({ isOpen, onClose, initialValues, onAdd, onEdit }) {
+function CallModal({ isOpen, onClose, initialValues, onAdd, onEdit, loading }) {
 	const isEditing = Boolean(initialValues);
 	const title = isEditing ? "ویرایش تماس" : "افزودن تماس";
 
@@ -39,7 +39,7 @@ function CallModal({ isOpen, onClose, initialValues, onAdd, onEdit }) {
 				<CallForm callForm={callForm} />
 			</ModalBody>
 			<ModalFooter>
-				<Button onClick={callForm.onSubmit}>ذخیره</Button>
+				<Button onClick={callForm.onSubmit} loading={loading}>ذخیره</Button>
 				<Button variant="outlined" onClick={onClose}>
 					انصراف
 				</Button>

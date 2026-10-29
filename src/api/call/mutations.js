@@ -16,4 +16,11 @@ const useDeleteCall = () => {
 	});
 };
 
-export { useEditCall, useDeleteCall };
+const useAddCall = () => {
+  return useMutation({
+    mutationFn: CALL_SERVICES.addCall,
+    mutationKey: CALL_KEYS.ADD_CALL
+  })
+}
+
+export { useEditCall, useDeleteCall, useAddCall };

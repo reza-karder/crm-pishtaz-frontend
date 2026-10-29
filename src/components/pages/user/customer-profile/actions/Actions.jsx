@@ -18,6 +18,8 @@ import TransferModal from "./TransferModal";
 import plusIcon from "../../../../../assets/icons/plus.svg?react";
 import { useGetProducts } from "../../../../../api/products/queries";
 import ProductModal from "../../../../module/customer-modal/products-tab/ProductModal";
+import CallModal from "../../../../module/customer-modal/calls-tab/CallModal";
+import { useAddCall } from "../../../../../api/call/mutations";
 
 function Actions() {
 	const [isEditModalOpen, toggleIsEditModalOpen] = useToggle(false);
@@ -32,8 +34,9 @@ function Actions() {
 
 	const { mutateAsync: mutateDelete, isPending: isPendingDelete } = useDeleteCustomer();
 	const { mutateAsync: mutateAddProduct, isPending: isPendingProduct } = useAddCustomerProduct();
+	const { mutateAsync: mutateAddCall, isPending: isPendingCall } = useAddCall();
 	const { data: productsData } = useGetProducts();
-  
+
 	const { data } = useGetCustomerProfile(customerId);
 	const { customer } = data || {};
 
@@ -49,20 +52,39 @@ function Actions() {
 
 	const addProduct = async (productData) => {
 		const response = await mutateAddProduct({ productData, customerId: customerId });
-    
+
 		if (!response.success) {
 			toast.error(response.message);
+			return;
 		}
 
 		queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_CUSTOMER_PROFILE(customerId) });
 		toggleIsProductModalOpen();
 	};
 
+	const addCall = async (callData) => {
+		const response = await mutateAddCall({ ...callData, customer: customerId });
+
+		if (!response.success) {
+			toast.error(response.message);
+			return;
+		}
+
+		queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_CUSTOMER_PROFILE(customerId) });
+		toggleIsCallModalOpen();
+	};
+
 	return (
 		<div className={styles.actions}>
 			<StatusSwitch />
 			<div className={styles.actions__basic}>
-				<Button size="small" IconStart={plusIcon} variant="outlined" color="normal">
+				<Button
+					size="small"
+					IconStart={plusIcon}
+					variant="outlined"
+					color="normal"
+					onClick={toggleIsCallModalOpen}
+				>
 					تماس جدید
 				</Button>
 				<Button
@@ -134,8 +156,17 @@ function Actions() {
 					isOpen={isProductModalOpen}
 					onClose={toggleIsProductModalOpen}
 					products={productsData?.products}
-          loading={isPendingProduct}
+					loading={isPendingProduct}
 					onAdd={addProduct}
+				/>
+			)}
+
+			{isCallModalOpen && (
+				<CallModal
+					isOpen={isCallModalOpen}
+					onClose={toggleIsCallModalOpen}
+					onAdd={addCall}
+					loading={isPendingCall}
 				/>
 			)}
 		</div>
