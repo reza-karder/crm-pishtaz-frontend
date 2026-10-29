@@ -44,11 +44,19 @@ const useToggleCustomerStatus = () => {
   })
 }
 
+const useAddCustomerProduct = () => {
+  return useMutation({
+    mutationFn: CUSTOMER_SERVICES.addProduct,
+    mutationKey: CUSTOMER_KEYS.ADD_PRODUCT
+  })
+}
+
 export {
 	useCreateCustomer,
 	useEditCustomer,
 	useDeleteManyCustomers,
 	useDeleteCustomer,
 	useTransferCustomer,
-  useToggleCustomerStatus
+  useToggleCustomerStatus,
+  useAddCustomerProduct
 };

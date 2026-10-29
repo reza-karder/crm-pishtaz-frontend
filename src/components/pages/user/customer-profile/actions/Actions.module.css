@@ -16,7 +16,7 @@
 /* ===============================
 WIDTH MEDIA 
 =============================== */
-@media (max-width: 680px) {
+@media (max-width: 768px) {
   .actions {
     row-gap: 12px;
     flex-direction: column-reverse;

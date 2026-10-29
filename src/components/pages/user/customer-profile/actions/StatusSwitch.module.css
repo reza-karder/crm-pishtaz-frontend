@@ -65,7 +65,7 @@
 /* ===============================
 WIDTH MEDIA 
 =============================== */
-@media (max-width: 680px) {
+@media (max-width: 768px) {
   .switch {
     width: 100%;
   }

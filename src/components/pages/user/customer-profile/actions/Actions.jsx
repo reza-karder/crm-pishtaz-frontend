@@ -10,24 +10,34 @@ import { useGetCustomerProfile } from "../../../../../api/customers/queries";
 import useToggle from "../../../../../hooks/useToggle";
 import CustomerModal from "../../../../module/customer-modal/CustomerModal";
 import DeleteModal from "../../../../ui/delete-modal/DeleteModal";
-import { useDeleteCustomer } from "../../../../../api/customers/mutations";
+import { useAddCustomerProduct, useDeleteCustomer } from "../../../../../api/customers/mutations";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import CUSTOMER_KEYS from "../../../../../api/customers/keys";
 import TransferModal from "./TransferModal";
+import plusIcon from "../../../../../assets/icons/plus.svg?react";
+import { useGetProducts } from "../../../../../api/products/queries";
+import ProductModal from "../../../../module/customer-modal/products-tab/ProductModal";
+import CallModal from "../../../../module/customer-modal/calls-tab/CallModal";
+import { useAddCall } from "../../../../../api/call/mutations";
 
 function Actions() {
 	const [isEditModalOpen, toggleIsEditModalOpen] = useToggle(false);
 	const [isDeleteModalOpen, toggleIsDeleteModalOpen] = useToggle(false);
 	const [isTransferModalOpen, toggleIsTransferModalOpen] = useToggle(false);
+	const [isProductModalOpen, toggleIsProductModalOpen] = useToggle(false);
+	const [isCallModalOpen, toggleIsCallModalOpen] = useToggle(false);
 
-	const params = useParams();
+	const { customerId } = useParams();
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
 
-	const { mutateAsync: mutateDelete, isPending } = useDeleteCustomer();
+	const { mutateAsync: mutateDelete, isPending: isPendingDelete } = useDeleteCustomer();
+	const { mutateAsync: mutateAddProduct, isPending: isPendingProduct } = useAddCustomerProduct();
+	const { mutateAsync: mutateAddCall, isPending: isPendingCall } = useAddCall();
+	const { data: productsData } = useGetProducts();
 
-	const { data } = useGetCustomerProfile(params.customerId);
+	const { data } = useGetCustomerProfile(customerId);
 	const { customer } = data || {};
 
 	const deleteCustomer = async () => {
@@ -40,10 +50,52 @@ function Actions() {
 		}
 	};
 
+	const addProduct = async (productData) => {
+		const response = await mutateAddProduct({ productData, customerId: customerId });
+
+		if (!response.success) {
+			toast.error(response.message);
+			return;
+		}
+
+		queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_CUSTOMER_PROFILE(customerId) });
+		toggleIsProductModalOpen();
+	};
+
+	const addCall = async (callData) => {
+		const response = await mutateAddCall({ ...callData, customer: customerId });
+
+		if (!response.success) {
+			toast.error(response.message);
+			return;
+		}
+
+		queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_CUSTOMER_PROFILE(customerId) });
+		toggleIsCallModalOpen();
+	};
+
 	return (
 		<div className={styles.actions}>
 			<StatusSwitch />
 			<div className={styles.actions__basic}>
+				<Button
+					size="small"
+					IconStart={plusIcon}
+					variant="outlined"
+					color="normal"
+					onClick={toggleIsCallModalOpen}
+				>
+					تماس جدید
+				</Button>
+				<Button
+					size="small"
+					IconStart={plusIcon}
+					variant="outlined"
+					color="normal"
+					onClick={toggleIsProductModalOpen}
+				>
+					محصول جدید
+				</Button>
 				<Button size="small" IconStart={MessageIcon} variant="outlined" color="normal">
 					پیامک
 				</Button>
@@ -83,7 +135,7 @@ function Actions() {
 					isOpen={isDeleteModalOpen}
 					onClose={toggleIsDeleteModalOpen}
 					onConfirm={deleteCustomer}
-					loading={isPending}
+					loading={isPendingDelete}
 					title="حذف مشتری"
 					subTitle="آیا مطمئن هستید؟ این عملیات قابل بازگشت نیست."
 					messageTilte={`آیا میخواهید ${customer.name} را حذف کنید؟`}
@@ -96,6 +148,25 @@ function Actions() {
 					isOpen={isTransferModalOpen}
 					onClose={toggleIsTransferModalOpen}
 					customerId={customer._id}
+				/>
+			)}
+
+			{isProductModalOpen && (
+				<ProductModal
+					isOpen={isProductModalOpen}
+					onClose={toggleIsProductModalOpen}
+					products={productsData?.products}
+					loading={isPendingProduct}
+					onAdd={addProduct}
+				/>
+			)}
+
+			{isCallModalOpen && (
+				<CallModal
+					isOpen={isCallModalOpen}
+					onClose={toggleIsCallModalOpen}
+					onAdd={addCall}
+					loading={isPendingCall}
 				/>
 			)}
 		</div>
