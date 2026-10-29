@@ -29,6 +29,16 @@ function ProductsTab({ customerForm }) {
 		setEditingProduct(null);
 		toggleIsModalOpen();
 	};
+
+  const handleAddProduct = (...args) => {
+    addProduct(...args)
+    toggleIsModalOpen()
+  }
+
+  const handleEditProduct = (...args) => {
+    editProduct(...args)
+    toggleIsModalOpen()
+  }
   
 	return (
 		<div>
@@ -50,8 +60,8 @@ function ProductsTab({ customerForm }) {
 					products={data?.products}
 					initialValues={editingProduct}
 					onClose={toggleIsModalOpen}
-					onAdd={addProduct}
-					onEdit={editProduct}
+					onAdd={handleAddProduct}
+					onEdit={handleEditProduct}
 				/>
 			)}
 		</div>

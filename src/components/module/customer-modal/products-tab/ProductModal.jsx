@@ -21,7 +21,7 @@ const normalizeProduct = (productData) => {
 			product,
 			quantity,
 			type,
-      ...(key && { key }),
+			...(key && { key }),
 			...(price && { price }),
 		};
 	} else {
@@ -30,12 +30,12 @@ const normalizeProduct = (productData) => {
 			quantity,
 			type,
 			intentionScore,
-      ...(key && { key }),
+			...(key && { key }),
 		};
 	}
 };
 
-function ProductModal({ isOpen, onClose, products = [], initialValues, onAdd, onEdit }) {
+function ProductModal({ isOpen, onClose, products = [], initialValues, onAdd, onEdit, loading }) {
 	const isEditing = Boolean(initialValues);
 	const [activeTabId, setActiveTabId] = useState(initialValues?.type || "purchased");
 	const title = isEditing ? "ویرایش محصول" : "افزودن محصول";
@@ -51,7 +51,6 @@ function ProductModal({ isOpen, onClose, products = [], initialValues, onAdd, on
 		} else {
 			onAdd(product);
 		}
-		onClose();
 	};
 
 	const productForm = useCustomForm(
@@ -77,7 +76,7 @@ function ProductModal({ isOpen, onClose, products = [], initialValues, onAdd, on
 				/>
 			</ModalBody>
 			<ModalFooter>
-				<Button type="button" onClick={productForm.onSubmit}>
+				<Button type="button" onClick={productForm.onSubmit} loading={loading}>
 					ذخیره
 				</Button>
 				<Button variant="outlined" onClick={onClose}>
