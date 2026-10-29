@@ -130,6 +130,10 @@ const deleteEmployeeSchema = yup.object({
 	substituteEmployeeId: yup.string().required("کارمند مقصد اجباری است"),
 });
 
+const UserMessageSchema = yup.object({
+  content: yup.string().required("متن پیام اجباری است")
+})
+
 export {
 	signinSchema,
 	customerSchema,
@@ -142,5 +146,6 @@ export {
 	jobFormSchema,
 	employeeFormSchema,
 	deleteEmployeeSchema,
-  editEmployeeFormSchema
+  editEmployeeFormSchema,
+  UserMessageSchema
 };

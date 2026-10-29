@@ -37,10 +37,18 @@ const useDeleteEmployee = () => {
 	});
 };
 
+const useAddMessage = () => {
+  return useMutation({
+    mutationFn: USER_SERVICES.addMessage,
+    mutationKey: USER_KEYS.ADD_MESSAGE
+  })
+}
+
 export {
 	useEditUser,
 	useChangeUserPassword,
 	useCreateEmployee,
 	useEditEmployee,
 	useDeleteEmployee,
+  useAddMessage
 };

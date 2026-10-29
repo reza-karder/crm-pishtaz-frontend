@@ -10,7 +10,8 @@ const USER_SERVICES = {
 	createEmployee: (data) => axiosClient.post("/users", data),
 	editEmployee: (employee) => axiosClient.patch(`/users/${employee._id}`, employee),
   getEmployee: (employeeId) => axiosClient.get(`/users/${employeeId}`),
-  deleteEmployee: (data) => axiosClient.post(`/users/${data.employeeId}`, data)
+  deleteEmployee: (data) => axiosClient.post(`/users/${data.employeeId}`, data),
+  addMessage: ({ userId, messageData }) => axiosClient.post(`/users/${userId}/messages`, messageData) 
 };
 
 export default USER_SERVICES;
