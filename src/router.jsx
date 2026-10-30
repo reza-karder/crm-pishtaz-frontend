@@ -9,8 +9,8 @@ import UserDashPageLoading from "./components/pages/user/dashboard/PageLoading";
 import ErrorState from "./components/common/error-state/ErrorState";
 import AUTH_SERVICES from "./api/auth/services";
 import CustomersPage from "./components/pages/user/customers/CustomersPage";
-import CustomerProfile from "./components/pages/user/customer-profile/CustomerProfile";
-import CustomerProfileLoading from "./components/pages/user/customer-profile/Loading";
+import CustomerProfile from "./components/pages/public/customer-profile/CustomerProfile";
+import CustomerProfileLoading from "./components/pages/public/customer-profile/Loading";
 import CalendarPage from "./components/pages/user/calendar/CalendarPage";
 import CalendarDayPage from "./components/pages/user/calendar-day/CalendarDayPage";
 import NotificationManager from "./components/common/NotificationManager";
@@ -55,7 +55,7 @@ const userRoutes = [
 		path: "/customers/:customerId",
 		element: (
 			<QueryBoundary loadingFallback={<CustomerProfileLoading />} errorFallback={<ErrorState />}>
-				<CustomerProfile />
+				<CustomerProfile backLinkHref="/customers" />
 			</QueryBoundary>
 		),
 	},
@@ -118,10 +118,18 @@ const adminRoutes = [
 		path: "/admin/employees/:employeeId",
 		element: <EmployeeProfile />,
 	},
-  {
-    path: "/admin/customers",
-    element: <AdminCustomersPage />
-  }
+	{
+		path: "/admin/customers",
+		element: <AdminCustomersPage />,
+	},
+	{
+		path: "/admin/customers/:customerId",
+		element: (
+			<QueryBoundary loadingFallback={<CustomerProfileLoading />} errorFallback={<ErrorState />}>
+				<CustomerProfile backLinkHref="/admin/customers" />
+			</QueryBoundary>
+		),
+	},
 ];
 
 const router = createBrowserRouter([

@@ -14,9 +14,9 @@ function CustomersPage() {
 	return (
 		<>
 			<PageHeader title="مشتریان" subTitle="مدیریت تمام مشتریان شما">
-				<Button IconStart={PlusIcon} onClick={toggleIsCustomerModalOpen}>
+				{/* <Button IconStart={PlusIcon} onClick={toggleIsCustomerModalOpen}>
 					مشتری جدید
-				</Button>
+				</Button> */}
 			</PageHeader>
 
 			<CustomersListTemplate customerQuery={useGetAllCustomers} />

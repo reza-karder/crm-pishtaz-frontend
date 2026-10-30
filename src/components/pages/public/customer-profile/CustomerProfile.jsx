@@ -19,7 +19,7 @@ const TAB_ITEMS = [
 	{ title: "پیام ها", id: "messages", Component: () => null },
 ];
 
-function CustomerProfile() {
+function CustomerProfile({ backLinkHref }) {
 	useDocumentTitle("پروفایل مشتری");
   
 	const params = useParams();
@@ -40,7 +40,7 @@ function CustomerProfile() {
 
 	return (
 		<>
-			<BackLink to="/customers">بازگشت به مشتریان</BackLink>
+			<BackLink to={backLinkHref}>بازگشت به مشتریان</BackLink>
 			<Avatar />
 			<Actions />
 
