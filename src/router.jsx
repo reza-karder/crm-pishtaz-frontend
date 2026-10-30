@@ -24,6 +24,7 @@ import AdminDashboardPage from "./components/pages/admin/dashboard/DashboardPage
 import AdminDashboardLoading from "./components/pages/admin/dashboard/Loading";
 import EmployeesPage from "./components/pages/admin/employees/EmployeesPage";
 import EmployeeProfile from "./components/pages/admin/employee-profile/EmployeeProfile";
+import AdminCustomersPage from "./components/pages/admin/customers/CustomersPage";
 
 async function sessionLoader() {
 	const result = await AUTH_SERVICES.checkSession();
@@ -117,6 +118,10 @@ const adminRoutes = [
 		path: "/admin/employees/:employeeId",
 		element: <EmployeeProfile />,
 	},
+  {
+    path: "/admin/customers",
+    element: <AdminCustomersPage />
+  }
 ];
 
 const router = createBrowserRouter([

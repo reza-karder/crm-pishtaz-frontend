@@ -7,7 +7,8 @@ const CUSTOMER_KEYS = {
   DELETE_CUSTOMER: ["customer", "delete"],
   TRANSFER_CUSTOMER: ["customer", "transfer"],
   TOGGLE_CUSTOMER_STATUS: ["customer", "status"],
-  ADD_PRODUCT: ["customer", "product"]
+  ADD_PRODUCT: ["customer", "product"],
+  GET_ALL_CUSTOMERS: (...options) => ["customers", "all", ...options]
 }
 
 export default CUSTOMER_KEYS

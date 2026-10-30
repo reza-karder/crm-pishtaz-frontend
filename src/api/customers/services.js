@@ -9,7 +9,8 @@ const CUSTOMER_SERVICES = {
   deleteCustomer: (customerId) => axiosClient.delete(`/customers/${customerId}`),
   transferCustomer: (data) => axiosClient.post("/customers/transfer", data),
   toggleCustomerStatus: (customerId) => axiosClient.post(`/customers/${customerId}/status`),
-  addProduct: ({ customerId, productData }) => axiosClient.post(`/customers/${customerId}/products`, productData)
+  addProduct: ({ customerId, productData }) => axiosClient.post(`/customers/${customerId}/products`, productData),
+  getAllCustomers: (params) => axiosClient(`/customers?${params}`) 
 }
 
 export default CUSTOMER_SERVICES
