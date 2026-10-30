@@ -9,7 +9,8 @@ const USER_KEYS = {
   EDIT_EMPLOYEE: ["employee", "edit"],
   GET_EMPLOYEE: (employeeId) => ["employee", employeeId],
   DELETE_EMPLOYEE: ["employee", "delete"],
-  ADD_MESSAGE: ["user", "message"]
+  ADD_MESSAGE: ["user", "message"],
+  DELETE_MESSAGE: ["user", "message", "delete"]
 }
 
 export default USER_KEYS

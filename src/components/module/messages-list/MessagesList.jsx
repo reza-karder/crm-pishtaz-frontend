@@ -13,16 +13,18 @@ function MessagesList({ messages = [] }) {
 		<section className={clsx("paper", styles.messages_section)}>
 			<div className={styles.messages__header}>
 				<p className="paper__title">پیام ها</p>
-				<Button variant="text" onClick={toggleShowMore}>
-					{showMore ? "نمایش کمتر" : "نمایش بیشتر"}
-				</Button>
+				{messages.length > 5 && (
+					<Button variant="text" onClick={toggleShowMore}>
+						{showMore ? "نمایش کمتر" : "نمایش بیشتر"}
+					</Button>
+				)}
 			</div>
 			<ul>
 				{slicedMessages.length ? (
 					slicedMessages.map((message) => <MessageCard key={message._id} {...message} />)
 				) : (
 					<EmptyState
-						title="هنوز پیامی برای شما ارسال نشده"
+						title="هنوز پیامی ارسال نشده"
 						subtitle="هرگونه پیامی از طرف مدیریت یا ادمین در اینجا نمایش داده میشود"
 					/>
 				)}

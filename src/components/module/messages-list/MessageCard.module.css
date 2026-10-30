@@ -36,4 +36,5 @@
 
 .message__content {
   margin-block-start: 16px;
+  font-size: var(--fs-sm);
 }
