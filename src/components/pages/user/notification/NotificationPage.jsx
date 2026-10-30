@@ -6,10 +6,17 @@ import PhoneMissedIcon from "../../../../assets/icons/phone-missed.svg?react";
 import { useSuspenseGetNotifications } from "../../../../api/notification/query";
 import CallsList from "./CallsList";
 import MessagesList from "../../../module/messages-list/MessagesList";
+import { useMarkMessagesRead } from "../../../../api/user/mutation";
+import { useEffect } from "react";
 
 function NotificationPage() {
+	const { mutate: mutateMarkMessageRead } = useMarkMessagesRead();
 	const { data } = useSuspenseGetNotifications();
 	const { unresolvedCalls, callsOfDay, messages } = data?.notifications || {};
+
+  useEffect(() => {
+    mutateMarkMessageRead()
+  }, [mutateMarkMessageRead])
 
 	return (
 		<>
@@ -28,7 +35,7 @@ function NotificationPage() {
 			<CallsList key="calls-of-day" title="تماس های امروز" calls={callsOfDay} />
 			<CallsList key="unresolved-calls" title="تماس های رسیدگی نشده" calls={unresolvedCalls} />
 
-      <MessagesList messages={messages} />
+			<MessagesList messages={messages} />
 		</>
 	);
 }

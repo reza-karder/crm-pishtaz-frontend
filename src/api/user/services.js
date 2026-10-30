@@ -12,7 +12,8 @@ const USER_SERVICES = {
   getEmployee: (employeeId) => axiosClient.get(`/users/${employeeId}`),
   deleteEmployee: (data) => axiosClient.post(`/users/${data.employeeId}`, data),
   addMessage: ({ userId, messageData }) => axiosClient.post(`/users/${userId}/messages`, messageData),
-  deleteMessage: ({ userId, messageId }) => axiosClient.delete(`/users/${userId}/messages/${messageId}`)
+  deleteMessage: ({ userId, messageId }) => axiosClient.delete(`/users/${userId}/messages/${messageId}`),
+  markMessageRead: (userId) => axiosClient.post(`/users/${userId}/mark-messages`)
 };
 
 export default USER_SERVICES;

@@ -51,6 +51,13 @@ const useDeleteMessage = () => {
   })
 }
 
+const useMarkMessagesRead = () => {
+  return useMutation({
+    mutationFn: USER_SERVICES.markMessageRead,
+    mutationKey: USER_KEYS.MARK_MESSAGES_READ
+  })
+}
+
 export {
 	useEditUser,
 	useChangeUserPassword,
@@ -58,5 +65,6 @@ export {
 	useEditEmployee,
 	useDeleteEmployee,
   useAddMessage,
-  useDeleteMessage
+  useDeleteMessage,
+  useMarkMessagesRead
 };

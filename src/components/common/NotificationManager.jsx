@@ -13,7 +13,7 @@ function saveVisit() {
 	localStorage.setItem("last-notification-visit", JSON.stringify(today.toDateString()));
 }
 
-function createMessage(unresolvedCallsCount, callsOfdayCount) {
+function createCallNotifMessage(unresolvedCallsCount, callsOfdayCount) {
 	if (unresolvedCallsCount && callsOfdayCount) {
 		return `${unresolvedCallsCount} تماس رسیدگی نشده از روز قبل و ${callsOfdayCount} تماس برای امروز داری`;
 	}
@@ -29,20 +29,39 @@ function createMessage(unresolvedCallsCount, callsOfdayCount) {
 	return null;
 }
 
+function showCallNotification(unresolvedCalls, callsOfDay) {
+	if (!hasVisitedToday()) {
+		const callNotifMessage = createCallNotifMessage(unresolvedCalls.length, callsOfDay.length);
+
+		if (callNotifMessage) {
+			toast.info(callNotifMessage, { duration: 10000 });
+			saveVisit();
+		}
+	}
+}
+
+function findUnreadMessagesCount(messages) {
+	const unreadMessages = messages.filter((message) => !message.readAt);
+	return unreadMessages.length;
+}
+
+function showUnreadMessagesNotification(messages) {
+	const unreadMessagesCount = findUnreadMessagesCount(messages);
+	if (unreadMessagesCount) {
+		toast.info(`${unreadMessagesCount} پیام جدید از طرف ادمین داری`);
+	}
+}
+
 function NotificationManager() {
-	const { data, isSuccess } = useGetNotifications({ enabled: !hasVisitedToday() });
+	const { data, isSuccess } = useGetNotifications();
+	const { unresolvedCalls, callsOfDay, messages } = data?.notifications || {};
 
 	useEffect(() => {
-		if (isSuccess && !hasVisitedToday()) {
-			const { unresolvedCalls, callsOfDay } = data.notifications;
-			const message = createMessage(unresolvedCalls.length, callsOfDay.length);
-
-			if (message) {
-				toast.info(message, { duration: 10000 });
-				saveVisit();
-			}
+		if (isSuccess) {
+			showCallNotification(unresolvedCalls, callsOfDay);
+      showUnreadMessagesNotification(messages)
 		}
-	}, [isSuccess, data]);
+	}, [isSuccess, unresolvedCalls, callsOfDay, messages]);
 
 	return null;
 }
