@@ -1,13 +1,13 @@
-import Badge from "../../../../ui/badge/Badge";
+import Badge from "../../../ui/badge/Badge";
 import styles from "./CustomerRow.module.css";
-import ArrowIcon from "../../../../../assets/icons/tailless-arrow-left.svg?react";
-import LinkButton from "../../../../ui/button/LinkButton";
+import ArrowIcon from "../../../../assets/icons/tailless-arrow-left.svg?react";
+import LinkButton from "../../../ui/button/LinkButton";
 import {
 	CUSTOMER_STATUSES_COLOR,
 	CUSTOMER_STATUSES_LABEL,
-} from "../../../../../constants/customerStatus";
-import { toPersianDateString } from "../../../../../utils/utils";
-import { TableRow } from "../../../../ui/table/Table";
+} from "../../../../constants/customerStatus";
+import { toPersianDateString } from "../../../../utils/utils";
+import { TableRow } from "../../../ui/table/Table";
 
 function CustomerRow({ customer, isSelected, onToggleSelect }) {
 	const { name, job, phonePrimary, createdAt, _id, status } = customer;

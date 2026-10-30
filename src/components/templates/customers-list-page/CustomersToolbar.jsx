@@ -1,20 +1,18 @@
-import { useGetJobOptions } from "../../../../api/jobs/queries";
-import { useGetProductOptions } from "../../../../api/products/queries";
-import Input from "../../../ui/input/Input";
+import { useGetJobOptions } from "../../../api/jobs/queries";
+import { useGetProductOptions } from "../../../api/products/queries";
 import styles from "./CustomersToolbar.module.css";
-import MagnifyIcon from "../../../../assets/icons/magnify.svg?react";
-import FilterIcon from "../../../../assets/icons/filter.svg?react";
-import Select from "../../../ui/select/Select";
-import Button from "../../../ui/button/Button";
+import FilterIcon from "../../../assets/icons/filter.svg?react";
+import Select from "../../ui/select/Select";
+import Button from "../../ui/button/Button";
 import clsx from "clsx";
-import useToggle from "../../../../hooks/useToggle";
-import FormField from "../../../ui/form-field/FormField";
+import useToggle from "../../../hooks/useToggle";
+import FormField from "../../ui/form-field/FormField";
 import {
 	ALL_OPTION,
 	CUSTOMER_TOOLBAR_FIELDS,
 	SORT_OPTIONS,
-} from "../../../../constants/CustomersToolbar";
-import SearchInput from "../../../module/SearchInput";
+} from "../../../constants/CustomersToolbar";
+import SearchInput from "../../module/SearchInput";
 
 function CustomersToolbar({ customersParams }) {
 	const [isFilterOpen, toggleIsFilterOpen] = useToggle(false);

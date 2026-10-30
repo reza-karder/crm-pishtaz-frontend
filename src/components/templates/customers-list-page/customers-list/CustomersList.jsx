@@ -1,19 +1,18 @@
 import clsx from "clsx";
-import { useGetUserCustomers } from "../../../../../api/customers/queries";
-import EmptyState from "../../../../common/empty-state/EmptyState";
+import EmptyState from "../../../common/empty-state/EmptyState";
 import CustomerRow from "./CustomerRow";
 import styles from "./CustomersList.module.css";
-import CounterPagination from "../../../../module/counter-pagination/CounterPagination";
-import { stringifyParams } from "../../../../../utils/utils";
-import Table from "../../../../ui/table/Table";
+import CounterPagination from "../../../module/counter-pagination/CounterPagination";
+import { stringifyParams } from "../../../../utils/utils";
+import Table from "../../../ui/table/Table";
 
 const TABLE_HEADES = ["مشتری", "شماره تماس", "شغل", "وضعیت", "تاریخ افزودن", "جزئیات"];
 
-function CustomersList({ customersParams, selection }) {
+function CustomersList({ customersParams, selection, customerQuery }) {
 	const { params, updateParams } = customersParams;
 	const { isSelected, toggleSelect, toggleSelectAll, selectionState } = selection;
 
-	const { data } = useGetUserCustomers(stringifyParams(params));
+	const { data } = customerQuery(stringifyParams(params));
 	const { customers, totalPages, totalCustomers, limit } = data || {};
 
 	const heads = [

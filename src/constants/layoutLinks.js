@@ -20,8 +20,9 @@ const ADMIN_LAYOUT_LINKS = [
   { label: "داشبورد", path: "/admin", Icon: BarChartIcon },
   { label: "محصولات", path: "/admin/products", Icon: BoxIcon },
   { label: "مشاغل", path: "/admin/jobs", Icon: SuitcaseIcon },
-  { label: "پروفایل", path: "/admin/profile", Icon: PersonIcon },
   { label: "کارمندان", path: "/admin/employees", Icon: EmployeeIcon },
+  { label: "مشتریان", path: "/admin/customers", Icon: PeopleIcon },
+  { label: "پروفایل", path: "/admin/profile", Icon: PersonIcon },
 ]
 
 export { USER_LAYOUT_LINKS, ADMIN_LAYOUT_LINKS }

@@ -1,17 +1,17 @@
 import clsx from "clsx";
 import styles from "./SelectionState.module.css";
-import Button from "../../../ui/button/Button";
-import TrashIcon from "../../../../assets/icons/trash.svg?react";
-import MessageIcon from "../../../../assets/icons/message.svg?react";
-import CrossIcon from "../../../../assets/icons/cross.svg?react";
-import { useGetUserCustomers } from "../../../../api/customers/queries";
-import useToggle from "../../../../hooks/useToggle";
-import DeleteModal from "../../../ui/delete-modal/DeleteModal";
-import { useDeleteManyCustomers } from "../../../../api/customers/mutations";
+import Button from "../../ui/button/Button";
+import TrashIcon from "../../../assets/icons/trash.svg?react";
+import MessageIcon from "../../../assets/icons/message.svg?react";
+import CrossIcon from "../../../assets/icons/cross.svg?react";
+import { useGetUserCustomers } from "../../../api/customers/queries";
+import useToggle from "../../../hooks/useToggle";
+import DeleteModal from "../../ui/delete-modal/DeleteModal";
+import { useDeleteManyCustomers } from "../../../api/customers/mutations";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import CUSTOMER_KEYS from "../../../../api/customers/keys";
-import { stringifyParams } from "../../../../utils/utils";
+import CUSTOMER_KEYS from "../../../api/customers/keys";
+import { stringifyParams } from "../../../utils/utils";
 import { useSearchParams } from "react-router";
 
 function SelectionState({ selection, customersParams }) {
