@@ -8,12 +8,20 @@
 .wrapper {
   display: flex;
   align-items: stretch;
+  margin-block-end: 20px;
   gap: 16px;
 }
 
 .chart_sec {
 	flex-grow: 1;
 	min-width: 450px;
+}
+
+.customers__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 16px;
 }
 
 /* ==================================
