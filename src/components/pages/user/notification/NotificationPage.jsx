@@ -5,10 +5,11 @@ import PhoneIcon from "../../../../assets/icons/phone.svg?react";
 import PhoneMissedIcon from "../../../../assets/icons/phone-missed.svg?react";
 import { useSuspenseGetNotifications } from "../../../../api/notification/query";
 import CallsList from "./CallsList";
+import MessagesList from "../../../module/messages-list/MessagesList";
 
 function NotificationPage() {
 	const { data } = useSuspenseGetNotifications();
-	const { unresolvedCalls, callsOfDay } = data?.notifications || {};
+	const { unresolvedCalls, callsOfDay, messages } = data?.notifications || {};
 
 	return (
 		<>
@@ -26,6 +27,8 @@ function NotificationPage() {
 
 			<CallsList key="calls-of-day" title="تماس های امروز" calls={callsOfDay} />
 			<CallsList key="unresolved-calls" title="تماس های رسیدگی نشده" calls={unresolvedCalls} />
+
+      <MessagesList messages={messages} />
 		</>
 	);
 }

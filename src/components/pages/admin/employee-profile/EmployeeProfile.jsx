@@ -11,6 +11,7 @@ import PhoneIcon from "../../../../assets/icons/phone.svg?react";
 import EmployeeInfo from "./EmployeeInfo";
 import CallChart from "../../../module/call-chart/CallChart";
 import clsx from "clsx";
+import MessagesList from "../../../module/messages-list/MessagesList";
 
 function EmployeeProfile() {
 	const params = useParams();
@@ -54,6 +55,8 @@ function EmployeeProfile() {
         <CallChart callsOfLast7Days={stats?.callsOfLast7Days} />
 				</section>
       </div>
+      
+      <MessagesList messages={user?.messages}/>
 		</>
 	);
 }

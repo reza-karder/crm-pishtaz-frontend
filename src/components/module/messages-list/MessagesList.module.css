@@ -1,0 +1,15 @@
+.messages_section {
+  margin-block-start: 20px;
+}
+
+.messages__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 16px;
+}
+
+.messages__title {
+  font-weight: 700;
+}
+

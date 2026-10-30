@@ -1,0 +1,39 @@
+.message + .message {
+  margin-block-start: 8px;
+}
+
+.message__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__left, .header__right {
+  display: flex;
+  column-gap: 8px;
+  align-items: center;
+}
+
+.message__icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--clr-primary-soft);
+  color: var(--clr-primary);
+}
+
+.message__name {
+  font-size: var(--fs-sm);
+}
+
+.message__date {
+  margin-block-start: 2.5px;
+  color: var(--clr-text-soft);
+  font-size: var(--fs-sm);
+}
+
+.message__content {
+  margin-block-start: 16px;
+}
