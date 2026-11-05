@@ -2,9 +2,9 @@ import { Link } from "react-router";
 import styles from "./BackLink.module.css";
 import ArrowIcon from "../../../assets/icons/arrow-right.svg?react";
 
-function BackLink({ children, to }) {
+function BackLink({ children, to, ...rest }) {
 	return (
-		<Link to={to} className={styles.link}>
+		<Link to={to} {...rest} className={styles.link}>
 			<ArrowIcon className={styles.icon} />
 			{children}
 		</Link>

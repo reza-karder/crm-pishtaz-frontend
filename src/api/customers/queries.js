@@ -26,4 +26,11 @@ const useGetAllCustomers = (params, options = {}) => {
   })
 }
 
-export { useGetUserCustomers, useGetCustomerProfile, useGetAllCustomers }
+const useGetEmployeeCustomers = (params, employeeId) => {
+  return useSuspenseQuery({
+    queryKey: CUSTOMER_KEYS.GET_EMPLOYEE_CUSTOMERS(params, employeeId),
+    queryFn: () => CUSTOMER_SERVICES.getEmployeeCustomers(params, employeeId)
+  })
+}
+
+export { useGetUserCustomers, useGetCustomerProfile, useGetAllCustomers,useGetEmployeeCustomers }

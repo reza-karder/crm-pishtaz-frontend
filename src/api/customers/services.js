@@ -10,7 +10,8 @@ const CUSTOMER_SERVICES = {
   transferCustomer: (data) => axiosClient.post("/customers/transfer", data),
   toggleCustomerStatus: (customerId) => axiosClient.post(`/customers/${customerId}/status`),
   addProduct: ({ customerId, productData }) => axiosClient.post(`/customers/${customerId}/products`, productData),
-  getAllCustomers: (params) => axiosClient(`/customers?${params}`) 
+  getAllCustomers: (params) => axiosClient(`/customers?${params}`),
+  getEmployeeCustomers: (params, employeeId) => axiosClient.get(`/customers/users/${employeeId}?${params}`)
 }
 
 export default CUSTOMER_SERVICES

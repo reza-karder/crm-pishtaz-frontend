@@ -9,7 +9,7 @@ import { useState } from "react";
 import ProductsTab from "./products-tab/ProductsTab";
 import CallsTab from "./calls-tab/CallsTab";
 import useDocumentTitle from "../../../../hooks/useDocumentTitle";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useGetCustomerProfile } from "../../../../api/customers/queries";
 import EmptyState from "../../../common/empty-state/EmptyState";
 
@@ -19,9 +19,10 @@ const TAB_ITEMS = [
 	{ title: "پیام ها", id: "messages", Component: () => null },
 ];
 
-function CustomerProfile({ backLinkHref }) {
+function CustomerProfile() {
 	useDocumentTitle("پروفایل مشتری");
   
+  const navigate = useNavigate()
 	const params = useParams();
 	const { data, isFetching } = useGetCustomerProfile(params.customerId);
 
@@ -40,7 +41,7 @@ function CustomerProfile({ backLinkHref }) {
 
 	return (
 		<>
-			<BackLink to={backLinkHref}>بازگشت به مشتریان</BackLink>
+			<BackLink onClick={() => navigate(-1)}>بازگشت به مشتریان</BackLink>
 			<Avatar />
 			<Actions />
 

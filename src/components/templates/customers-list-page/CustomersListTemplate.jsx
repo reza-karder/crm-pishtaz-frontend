@@ -19,7 +19,7 @@ const DEFAULT_PARAMS = {
 	page: 1,
 };
 
-function CustomersListTemplate({ customerQuery, customerProfileBaseUrl }) {
+function CustomersListTemplate({ customerQuery, queryOptions = [], customerProfileBaseUrl }) {
 	const customersParams = useCustomParams(DEFAULT_PARAMS);
 	const selection = useSelection();
 
@@ -36,6 +36,7 @@ function CustomersListTemplate({ customerQuery, customerProfileBaseUrl }) {
 					customerQuery={customerQuery}
 					customersParams={customersParams}
 					selection={selection}
+          queryOptions={queryOptions}
           customerProfileBaseUrl={customerProfileBaseUrl}
 				/>
 			</QueryBoundary>

@@ -25,6 +25,7 @@ import AdminDashboardLoading from "./components/pages/admin/dashboard/Loading";
 import EmployeesPage from "./components/pages/admin/employees/EmployeesPage";
 import EmployeeProfile from "./components/pages/admin/employee-profile/EmployeeProfile";
 import AdminCustomersPage from "./components/pages/admin/customers/CustomersPage";
+import EmployeeCustomersPage from "./components/pages/admin/employee-customers/EmployeeCustomersPage";
 
 async function sessionLoader() {
 	const result = await AUTH_SERVICES.checkSession();
@@ -55,7 +56,7 @@ const userRoutes = [
 		path: "/customers/:customerId",
 		element: (
 			<QueryBoundary loadingFallback={<CustomerProfileLoading />} errorFallback={<ErrorState />}>
-				<CustomerProfile backLinkHref="/customers" />
+				<CustomerProfile />
 			</QueryBoundary>
 		),
 	},
@@ -126,10 +127,14 @@ const adminRoutes = [
 		path: "/admin/customers/:customerId",
 		element: (
 			<QueryBoundary loadingFallback={<CustomerProfileLoading />} errorFallback={<ErrorState />}>
-				<CustomerProfile backLinkHref="/admin/customers" />
+				<CustomerProfile />
 			</QueryBoundary>
 		),
 	},
+  {
+    path: "/admin/employees/:employeeId/customers",
+    element: <EmployeeCustomersPage />
+  }
 ];
 
 const router = createBrowserRouter([
