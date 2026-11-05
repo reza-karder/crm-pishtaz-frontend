@@ -8,7 +8,7 @@ import Table from "../../../ui/table/Table";
 
 const TABLE_HEADES = ["مشتری", "شماره تماس", "شغل", "وضعیت", "تاریخ افزودن", "جزئیات"];
 
-function CustomersList({ customersParams, selection, customerQuery }) {
+function CustomersList({ customersParams, selection, customerQuery, customerProfileBaseUrl }) {
 	const { params, updateParams } = customersParams;
 	const { isSelected, toggleSelect, toggleSelectAll, selectionState } = selection;
 
@@ -39,6 +39,7 @@ function CustomersList({ customersParams, selection, customerQuery }) {
 						customer={customer}
 						isSelected={isSelected(customer._id)}
 						onToggleSelect={(event) => toggleSelect(event, customer._id)}
+            customerProfileBaseUrl={customerProfileBaseUrl}
 					/>
 				))}
 			</Table>

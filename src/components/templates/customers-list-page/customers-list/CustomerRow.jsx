@@ -9,7 +9,7 @@ import {
 import { toPersianDateString } from "../../../../utils/utils";
 import { TableRow } from "../../../ui/table/Table";
 
-function CustomerRow({ customer, isSelected, onToggleSelect }) {
+function CustomerRow({ customer, isSelected, onToggleSelect, customerProfileBaseUrl }) {
 	const { name, job, phonePrimary, createdAt, _id, status } = customer;
 
 	return (
@@ -30,7 +30,7 @@ function CustomerRow({ customer, isSelected, onToggleSelect }) {
 			</td>
 			<td className={styles.date}>{toPersianDateString(createdAt)}</td>
 			<td>
-				<LinkButton to={`/customers/${_id}`} IconEnd={ArrowIcon} variant="text" color="normal">
+				<LinkButton to={`${customerProfileBaseUrl}/${_id}`} IconEnd={ArrowIcon} variant="text" color="normal">
 					پرونده
 				</LinkButton>
 			</td>

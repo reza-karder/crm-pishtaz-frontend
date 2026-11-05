@@ -19,7 +19,7 @@ function CustomersPage() {
 				</Button> */}
 			</PageHeader>
 
-			<CustomersListTemplate customerQuery={useGetAllCustomers} />
+			<CustomersListTemplate customerQuery={useGetAllCustomers} customerProfileBaseUrl="/admin/customers" />
 
 			{isCustomerModalOpen && (
 				<CustomerModal isOpen={isCustomerModalOpen} onClose={toggleIsCustomerModalOpen} />
