@@ -9,7 +9,7 @@ const CUSTOMER_KEYS = {
   TOGGLE_CUSTOMER_STATUS: ["customer", "status"],
   ADD_PRODUCT: ["customer", "product"],
   GET_ALL_CUSTOMERS: (...options) => ["customers", "all", ...options],
-  GET_EMPLOYEE_CUSTOMERS: (params, employeeId) => ["customers", "employee", employeeId, params]
+  GET_EMPLOYEE_CUSTOMERS: (...options) => ["customers", "employee",...options]
 }
 
 export default CUSTOMER_KEYS

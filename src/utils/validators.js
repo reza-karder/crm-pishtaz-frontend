@@ -30,6 +30,22 @@ const customerSchema = yup.object({
 	job: yup.string().required("شغل اجباری است"),
 });
 
+const customerWithEmployeeSchema = yup.object({
+	name: yup.string().trim().required("نام اجباری است"),
+	phonePrimary: yup
+		.string()
+		.trim()
+		.required("شماره تماس اصلی اجباری است")
+		.matches(PHONE_REGEX, "شماره معتبر نمی باشد"),
+	phoneSecondary: yup.string().trim().optional().matches(PHONE_REGEX, "شماره معتبر نمی باشد"),
+	email: yup.string().trim().optional().matches(EMAIL_REGEX, "ایمیل معتبر نمی باشد"),
+	address: yup.string().trim().optional(),
+	notes: yup.string().trim().optional(),
+	products: yup.array(),
+	job: yup.string().required("شغل اجباری است"),
+  employeeId: yup.string().required("کارمند اجباری است")
+});
+
 const customerProductSchema = yup.object({
 	product: yup.string().trim().required("محصول اجباری است"),
 	type: yup.string().oneOf(["purchased", "potential"]),
@@ -147,5 +163,6 @@ export {
 	employeeFormSchema,
 	deleteEmployeeSchema,
   editEmployeeFormSchema,
-  UserMessageSchema
+  UserMessageSchema,
+  customerWithEmployeeSchema
 };

@@ -9,7 +9,7 @@
   grid-column: span 1;
 }
 
-.text_area_field {
+.text_area_field, .employee_filed {
   grid-column: span 2;
 }
 

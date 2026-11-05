@@ -1,6 +1,6 @@
 import { v4 as uuid } from "uuid";
 import useCustomForm from "../../../../hooks/useCustomForm";
-import { customerSchema } from "../../../../utils/validators";
+import { customerSchema, customerWithEmployeeSchema } from "../../../../utils/validators";
 
 const INITIAL_FORM_DATA = {
 	name: "",
@@ -12,6 +12,7 @@ const INITIAL_FORM_DATA = {
 	notes: "",
 	products: [],
 	calls: [],
+  employeeId: ""
 };
 
 // add key to products and calls for mapping, editing, deleting
@@ -28,10 +29,10 @@ function normalizeValues(values) {
 	};
 }
 
-function useCustomerForm(initialValues, onSubmit) {
+function useCustomerForm(initialValues, onSubmit, withEmployeeField) {
 	const customerForm = useCustomForm(
 		initialValues ? normalizeValues(initialValues) : INITIAL_FORM_DATA,
-		customerSchema,
+		withEmployeeField ? customerWithEmployeeSchema : customerSchema,
 		onSubmit
 	);
 	const { setFieldValue, values } = customerForm;

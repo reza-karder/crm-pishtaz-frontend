@@ -1,4 +1,5 @@
 import { useGetJobs } from "../../../../api/jobs/queries";
+import { useGetActiveUsers } from "../../../../api/user/queries";
 import FormField from "../../../ui/form-field/FormField";
 import Input from "../../../ui/input/Input";
 import Select from "../../../ui/select/Select";
@@ -53,14 +54,20 @@ const formFields = [
 	},
 ];
 
-function InformationTab({ customerForm }) {
+function InformationTab({ customerForm, withEmployeeField }) {
 	const { getFieldProps, getErrorMessage, onSubmit } = customerForm;
-	const { data } = useGetJobs();
+	const { data: jobsData } = useGetJobs();
+  const { data: usersData } = useGetActiveUsers()
 
-	const jobOptions = data?.jobs.map((job) => ({
+	const jobOptions = jobsData?.jobs.map((job) => ({
 		label: job?.title,
 		value: job._id,
 	}));
+
+  const employeeOptions = usersData?.users.map((user) => ({
+    label: user.name,
+    value: user._id
+  }))
 
 	return (
 		<form className={styles.form} onSubmit={onSubmit}>
@@ -91,6 +98,23 @@ function InformationTab({ customerForm }) {
 					{...getFieldProps("job")}
 				/>
 			</FormField>
+
+			{withEmployeeField && (
+				<FormField
+					className={styles.employee_filed}
+					label="کارمند"
+					id="employeeId"
+          required
+					error={getErrorMessage("employeeId")}
+				>
+					<Select
+						options={employeeOptions || []}
+						id="employeeId"
+						error={getErrorMessage("employeeId")}
+						{...getFieldProps("employeeId")}
+					/>
+				</FormField>
+			)}
 
 			<FormField
 				id="notes"

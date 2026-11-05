@@ -8,7 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import CUSTOMER_KEYS from "../../../api/customers/keys";
 import USER_KEYS from "../../../api/user/keys";
 
-function CustomerModal({ isOpen, onClose, customer }) {
+function CustomerModal({ isOpen, onClose, customer, withEmployeeField }) {
 	const isEditing = Boolean(customer);
 	const queryClient = useQueryClient();
 
@@ -28,6 +28,7 @@ function CustomerModal({ isOpen, onClose, customer }) {
 		// sync new customer across the app
 		queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS() });
 		queryClient.invalidateQueries({ queryKey: USER_KEYS.GET_USER_STATS });
+    queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_ALL_CUSTOMERS() });
 
 		onClose();
 	};
@@ -62,7 +63,7 @@ function CustomerModal({ isOpen, onClose, customer }) {
 		}
 	};
 
-	const customerForm = useCustomerForm(customer, handleSubmit);
+	const customerForm = useCustomerForm(customer, handleSubmit, withEmployeeField);
 
 	return (
 		<Modal onClose={onClose} isOpen={isOpen} style={{ width: "clamp(0px, 100%, 768px)" }}>
@@ -72,7 +73,7 @@ function CustomerModal({ isOpen, onClose, customer }) {
 				onClose={onClose}
 			/>
 			<ModalBody>
-				<CustomerForm customerForm={customerForm} />
+				<CustomerForm customerForm={customerForm} withEmployeeField={withEmployeeField} />
 			</ModalBody>
 			<ModalFooter>
 				<Button onClick={customerForm.onSubmit} loading={isCreatingCustomer || isEditingCustomer}>
