@@ -10,11 +10,12 @@ import useCustomForm from "../../../../../hooks/useCustomForm";
 import { transferCustomerValidator } from "../../../../../utils/validators";
 import { useTransferCustomer } from "../../../../../api/customers/mutations";
 import { toast } from "sonner";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import CUSTOMER_KEYS from "../../../../../api/customers/keys";
 
 function TransferModal({ isOpen, onClose, customerId }) {
+  const location = useLocation()
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
 
@@ -26,7 +27,10 @@ function TransferModal({ isOpen, onClose, customerId }) {
 
 		if (response.success) {
 			toast.success(response.message);
-			navigate("/customers");
+      onClose()
+			if(!location.pathname.startsWith("/admin")) {
+        navigate("/customers");
+      } 
 			queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_CUSTOMER_PROFILE });
 		}
 	};

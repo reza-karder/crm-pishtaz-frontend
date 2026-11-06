@@ -28,7 +28,12 @@ function CustomersListTemplate({ customerQuery, queryOptions = [], customerProfi
 			<CustomersToolbar customersParams={customersParams} />
 
 			{selection.isSelecting && (
-				<SelectionState selection={selection} customersParams={customersParams} />
+				<SelectionState
+					customerQuery={customerQuery}
+					queryOptions={queryOptions}
+					selection={selection}
+					customersParams={customersParams}
+				/>
 			)}
 
 			<QueryBoundary loadingFallback={<TableLoading />} errorFallback={<ErrorState />}>
@@ -36,8 +41,8 @@ function CustomersListTemplate({ customerQuery, queryOptions = [], customerProfi
 					customerQuery={customerQuery}
 					customersParams={customersParams}
 					selection={selection}
-          queryOptions={queryOptions}
-          customerProfileBaseUrl={customerProfileBaseUrl}
+					queryOptions={queryOptions}
+					customerProfileBaseUrl={customerProfileBaseUrl}
 				/>
 			</QueryBoundary>
 		</>

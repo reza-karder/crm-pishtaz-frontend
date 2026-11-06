@@ -4,7 +4,6 @@ import Button from "../../ui/button/Button";
 import TrashIcon from "../../../assets/icons/trash.svg?react";
 import MessageIcon from "../../../assets/icons/message.svg?react";
 import CrossIcon from "../../../assets/icons/cross.svg?react";
-import { useGetUserCustomers } from "../../../api/customers/queries";
 import useToggle from "../../../hooks/useToggle";
 import DeleteModal from "../../ui/delete-modal/DeleteModal";
 import { useDeleteManyCustomers } from "../../../api/customers/mutations";
@@ -12,19 +11,26 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import CUSTOMER_KEYS from "../../../api/customers/keys";
 import { stringifyParams } from "../../../utils/utils";
-import { useSearchParams } from "react-router";
+import { useLocation, useParams, useSearchParams } from "react-router";
 
-function SelectionState({ selection, customersParams }) {
+function SelectionState({
+	selection,
+	customersParams,
+	customerQuery: useCutomerQuery,
+	queryOptions,
+}) {
 	const { cancelSelection, selectionState } = selection;
 	const { params } = customersParams;
 
-  const [searchParams, setSearchParams] = useSearchParams();
+	const [searchParams, setSearchParams] = useSearchParams();
 	const queryClient = useQueryClient();
+	const location = useLocation();
+  const { employeeId } = useParams()
 
-	const [isDeleteModalOpen, toggleIsDeleteModalOpen] = useToggle();
+	const [isDeleteModalOpen, toggleIsDeleteModalOpen] = useToggle(false);
 	const { mutateAsync: mutateDelete, isPending } = useDeleteManyCustomers();
 
-	const { data } = useGetUserCustomers(params, { refetchOnMount: false });
+	const { data } = useCutomerQuery(params, ...queryOptions, { refetchOnMount: false });
 	const { totalCustomers } = data || {};
 
 	const selectionCount =
@@ -33,15 +39,19 @@ function SelectionState({ selection, customersParams }) {
 			: selectionState.selectedIds.length;
 
 	const deleteCustomers = async () => {
-		const response = await mutateDelete(selectionState);
+		const response = await mutateDelete({
+			...selectionState,
+      employeeId,
+			segment: location.pathname.startsWith("/admin/customers") ? "all" : "user",
+		});
 
 		if (response.success) {
 			toast.success(response.message);
 			queryClient.invalidateQueries({
 				queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS(stringifyParams(params)),
 			});
-      searchParams.delete("page")
-      setSearchParams(searchParams)
+			searchParams.delete("page");
+			setSearchParams(searchParams);
 			toggleIsDeleteModalOpen();
 			cancelSelection();
 		}
