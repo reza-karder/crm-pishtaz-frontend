@@ -4,6 +4,7 @@ import PhoneIcon from "../../../../assets/icons/phone.svg?react";
 import EmailIcon from "../../../../assets/icons/email.svg?react";
 import SuitcaseIcon from "../../../../assets/icons/suitcase.svg?react";
 import LocationIcon from "../../../../assets/icons/location.svg?react";
+import PersonIcon from "../../../../assets/icons/person.svg?react";
 import { useParams } from "react-router";
 import { useGetCustomerProfile } from "../../../../api/customers/queries";
 import Note from "../../../module/note/Note";
@@ -13,6 +14,7 @@ function getValue(obj, path) {
 }
 
 const INFO_ITEMS = [
+	{ title: "کارمند", Icon: PersonIcon, key: "employee.name" },
 	{ title: "تماس اصلی", Icon: PhoneIcon, key: "phonePrimary" },
 	{ title: "تماس دوم", Icon: PhoneIcon, key: "phoneSecondary" },
 	{ title: "ایمیل", Icon: EmailIcon, key: "email" },
