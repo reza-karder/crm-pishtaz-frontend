@@ -51,6 +51,13 @@ const useAddCustomerProduct = () => {
   })
 }
 
+const useTransferManyCustomers = () => {
+  return useMutation({
+    mutationFn: CUSTOMER_SERVICES.transferMany,
+    mutationKey: CUSTOMER_KEYS.TRANSFER_MANY
+  })
+}
+
 export {
 	useCreateCustomer,
 	useEditCustomer,
@@ -58,5 +65,6 @@ export {
 	useDeleteCustomer,
 	useTransferCustomer,
   useToggleCustomerStatus,
-  useAddCustomerProduct
+  useAddCustomerProduct,
+  useTransferManyCustomers
 };

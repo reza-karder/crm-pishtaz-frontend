@@ -38,7 +38,7 @@ function MessageCard({ createdAt, content, sender, _id }) {
 					<span className={styles.message__icon}>
 						<MessageIcon />
 					</span>
-					<p className={styles.message__name}>{sender.name}</p>
+					<p className={styles.message__name}>{sender?.name}</p>
 				</div>
 
 				<div className={styles.header__left}>

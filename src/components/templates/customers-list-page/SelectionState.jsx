@@ -12,6 +12,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import CUSTOMER_KEYS from "../../../api/customers/keys";
 import { stringifyParams } from "../../../utils/utils";
 import { useLocation, useParams, useSearchParams } from "react-router";
+import TransferModal from "./TransferModal";
+import ArrowSyncIcon from "../../../assets/icons/arrow-sync.svg?react"
 
 function SelectionState({
 	selection,
@@ -25,7 +27,9 @@ function SelectionState({
 	const [searchParams, setSearchParams] = useSearchParams();
 	const queryClient = useQueryClient();
 	const location = useLocation();
-  const { employeeId } = useParams()
+	const { employeeId } = useParams();
+
+	const [isTransferModalOpen, toggleIsTransferModalOpen] = useToggle(false);
 
 	const [isDeleteModalOpen, toggleIsDeleteModalOpen] = useToggle(false);
 	const { mutateAsync: mutateDelete, isPending } = useDeleteManyCustomers();
@@ -41,7 +45,7 @@ function SelectionState({
 	const deleteCustomers = async () => {
 		const response = await mutateDelete({
 			...selectionState,
-      employeeId,
+			employeeId,
 			segment: location.pathname.startsWith("/admin/customers") ? "all" : "user",
 		});
 
@@ -70,6 +74,15 @@ function SelectionState({
 				>
 					لغو انتخاب
 				</Button>
+				<Button
+					size="small"
+					IconStart={ArrowSyncIcon}
+					variant="soft"
+					color="normal"
+					onClick={toggleIsTransferModalOpen}
+				>
+					انتقال
+				</Button>
 				<Button size="small" IconStart={MessageIcon} variant="soft">
 					ارسال پیام
 				</Button>
@@ -94,6 +107,15 @@ function SelectionState({
 					message="تماس‌ها، یادداشت‌ها و سفارش‌های ثبت‌شده برای این مشتریان از سیستم پاک خواهد شد."
 					onConfirm={deleteCustomers}
 					loading={isPending}
+				/>
+			)}
+
+			{isTransferModalOpen && (
+				<TransferModal
+					isOpen={isTransferModalOpen}
+					onClose={toggleIsTransferModalOpen}
+					selectionState={selection.selectionState}
+          cancelSelection={cancelSelection}
 				/>
 			)}
 		</div>
