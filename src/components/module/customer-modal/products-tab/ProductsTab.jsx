@@ -49,7 +49,7 @@ function ProductsTab({ customerForm }) {
 						product={product}
 						onEdit={() => openEditModal(product)}
 						onDelete={() => deleteProduct(product.key)}
-						title={getTitle(data?.products, product.product)}
+						title={getTitle(data?.products, product.product) || "محصول حذف شده"}
 					/>
 				))}
 			</SubList>
