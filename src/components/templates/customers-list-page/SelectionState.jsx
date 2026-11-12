@@ -34,7 +34,7 @@ function SelectionState({
 	const [isDeleteModalOpen, toggleIsDeleteModalOpen] = useToggle(false);
 	const { mutateAsync: mutateDelete, isPending } = useDeleteManyCustomers();
 
-	const { data } = useCutomerQuery(params, ...queryOptions, { refetchOnMount: false });
+	const { data } = useCutomerQuery(stringifyParams(params), ...queryOptions, { refetchOnMount: false });
 	const { totalCustomers } = data || {};
 
 	const selectionCount =
@@ -46,7 +46,8 @@ function SelectionState({
 		const response = await mutateDelete({
 			...selectionState,
 			employeeId,
-			segment: location.pathname.startsWith("/admin/customers") ? "all" : "user",
+      params: stringifyParams(params),
+			segment: location.pathname.startsWith("/admin/customers") ? "all" : "user"
 		});
 
 		if (response.success) {
@@ -116,6 +117,7 @@ function SelectionState({
 					onClose={toggleIsTransferModalOpen}
 					selectionState={selection.selectionState}
           cancelSelection={cancelSelection}
+          customersParams={stringifyParams(params)}
 				/>
 			)}
 		</div>

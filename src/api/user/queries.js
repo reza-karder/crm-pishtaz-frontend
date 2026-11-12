@@ -27,7 +27,7 @@ const useGetActiveUsers = () => {
 	return useQuery({
 		queryKey: USER_KEYS.GET_ACTIVE_USERS,
 		queryFn: USER_SERVICES.getActiveUsers,
-		staleTime: Infinity,
+
 	});
 };
 

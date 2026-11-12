@@ -9,26 +9,28 @@ import TransferForm from "../../module/transfer-form/TransferForm";
 import Button from "../../ui/button/Button";
 import { useLocation, useParams } from "react-router";
 
-function TransferModal({ isOpen, onClose, selectionState,cancelSelection }) {
+function TransferModal({ isOpen, onClose, selectionState, cancelSelection, customersParams }) {
 	const queryClient = useQueryClient();
 	const location = useLocation();
-  const params = useParams()
+	const params = useParams();
 
 	const { mutateAsync: mutateTransfer, isPending: isPendingTransfer } = useTransferManyCustomers();
 
 	const handleSubmit = async (data) => {
-		const response = await mutateTransfer({
+		const reqBody = {
 			destinationEmployeeId: data.userId,
 			segment: location.pathname.startsWith("/admin/customers") ? "all" : "user",
-      employeeId: params.employeeId,
+			employeeId: params.employeeId,
+			params: customersParams,
 			...selectionState,
-		});
+		};
+		const response = await mutateTransfer(reqBody);
 
 		if (response.success) {
 			toast.success(response.message);
 			queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_ALL_CUSTOMERS() });
 			queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS() });
-      cancelSelection()
+			cancelSelection();
 			onClose();
 		}
 	};
