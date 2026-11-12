@@ -4,7 +4,7 @@ import ArrowIcon from "../../../assets/icons/arrow-right.svg?react";
 
 function BackLink({ children, to, ...rest }) {
 	return (
-		<Link to={to} {...rest} className={styles.link}>
+		<Link to={to} className={styles.link} {...rest}>
 			<ArrowIcon className={styles.icon} />
 			{children}
 		</Link>
