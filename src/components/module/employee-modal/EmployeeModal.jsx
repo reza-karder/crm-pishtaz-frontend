@@ -72,7 +72,7 @@ function EmployeeModal({ isOpen, onClose, employee }) {
 	);
 
 	return (
-		<Modal isOpen={isOpen} onClose={onClose} style={{ width: 567 }}>
+		<Modal isOpen={isOpen} onClose={onClose} style={{ width: 567, maxWidth: "100%" }}>
 			<ModalHeader
 				title={isEditing ? "ویرایش کارمند" : "افزودن کارمند"}
 				subTitle="اطلاعات عمومی و حساس مربوط به کارمند"
