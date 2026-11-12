@@ -18,8 +18,18 @@ import LinkButton from "../../../ui/button/LinkButton";
 
 function EmployeeProfile() {
 	const params = useParams();
-	const { data } = useGetEmployee(params.employeeId);
+	const { data, isFetching } = useGetEmployee(params.employeeId);
 	const { user, stats } = data || {};
+
+	if (!isFetching && !data?.user) {
+		return (
+			<EmptyState
+				className="paper"
+				title="هیچ کارمندی یافت نشد"
+				subtitle="هیچ کارمندی با آیدی مورد نظر یافت نشده است"
+			/>
+		);
+	}
 
 	return (
 		<>
@@ -64,7 +74,7 @@ function EmployeeProfile() {
 				</div>
 				{user.customers.length ? (
 					<ul>
-						{user.customers.slice(0,5).map((customer) => (
+						{user.customers.slice(0, 5).map((customer) => (
 							<CustomerCard key={customer._id} {...customer} />
 						))}
 					</ul>
