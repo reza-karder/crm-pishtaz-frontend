@@ -25,7 +25,7 @@ function CustomersListTemplate({ customerQuery, queryOptions = [], customerProfi
 
 	return (
 		<>
-			<CustomersToolbar customersParams={customersParams} />
+			<CustomersToolbar customersParams={customersParams} cancelSelection={selection.cancelSelection} />
 
 			{selection.isSelecting && (
 				<SelectionState

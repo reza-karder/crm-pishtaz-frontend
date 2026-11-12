@@ -14,7 +14,7 @@ import {
 } from "../../../constants/CustomersToolbar";
 import SearchInput from "../../module/SearchInput";
 
-function CustomersToolbar({ customersParams }) {
+function CustomersToolbar({ customersParams, cancelSelection }) {
 	const [isFilterOpen, toggleIsFilterOpen] = useToggle(false);
 	const { params, updateParams } = customersParams;
 
@@ -29,6 +29,7 @@ function CustomersToolbar({ customersParams }) {
 	const handleChange = (event) => {
 		const { name, value } = event.target;
 		updateParams({ [name]: value });
+    cancelSelection()
 	};
 
 	return (
