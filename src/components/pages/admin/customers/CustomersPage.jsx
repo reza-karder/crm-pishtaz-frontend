@@ -20,7 +20,7 @@ function CustomersPage() {
 			</PageHeader>
 
 			<CustomersListTemplate
-				customerQuery={useGetAllCustomers}
+				useCustomerQuery={useGetAllCustomers}
 				customerProfileBaseUrl="/admin/customers"
 			/>
 

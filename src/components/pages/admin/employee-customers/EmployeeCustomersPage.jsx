@@ -18,7 +18,7 @@ function EmployeeCustomersPage() {
 			</PageHeader>
 			<CustomersListTemplate
 				customerProfileBaseUrl="/admin/customers"
-				customerQuery={useGetEmployeeCustomers}
+				useCustomerQuery={useGetEmployeeCustomers}
 				queryOptions={[params.employeeId]}
 			/>
 		</>

@@ -19,17 +19,20 @@ const DEFAULT_PARAMS = {
 	page: 1,
 };
 
-function CustomersListTemplate({ customerQuery, queryOptions = [], customerProfileBaseUrl }) {
+function CustomersListTemplate({ useCustomerQuery, queryOptions = [], customerProfileBaseUrl }) {
 	const customersParams = useCustomParams(DEFAULT_PARAMS);
 	const selection = useSelection();
 
 	return (
 		<>
-			<CustomersToolbar customersParams={customersParams} cancelSelection={selection.cancelSelection} />
+			<CustomersToolbar
+				customersParams={customersParams}
+				cancelSelection={selection.cancelSelection}
+			/>
 
 			{selection.isSelecting && (
 				<SelectionState
-					customerQuery={customerQuery}
+					useCustomerQuery={useCustomerQuery}
 					queryOptions={queryOptions}
 					selection={selection}
 					customersParams={customersParams}
@@ -38,7 +41,7 @@ function CustomersListTemplate({ customerQuery, queryOptions = [], customerProfi
 
 			<QueryBoundary loadingFallback={<TableLoading />} errorFallback={<ErrorState />}>
 				<CustomersList
-					customerQuery={customerQuery}
+					useCustomerQuery={useCustomerQuery}
 					customersParams={customersParams}
 					selection={selection}
 					queryOptions={queryOptions}

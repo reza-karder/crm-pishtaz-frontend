@@ -8,6 +8,7 @@ import Modal, { ModalBody, ModalFooter, ModalHeader } from "../../ui/modal/Modal
 import TransferForm from "../../module/transfer-form/TransferForm";
 import Button from "../../ui/button/Button";
 import { useLocation, useParams } from "react-router";
+import { stringifyParams } from "../../../utils/utils";
 
 function TransferModal({ isOpen, onClose, selectionState, cancelSelection, customersParams }) {
 	const queryClient = useQueryClient();
@@ -15,6 +16,14 @@ function TransferModal({ isOpen, onClose, selectionState, cancelSelection, custo
 	const params = useParams();
 
 	const { mutateAsync: mutateTransfer, isPending: isPendingTransfer } = useTransferManyCustomers();
+
+  const syncData = () => {
+		queryClient.invalidateQueries([
+			{ queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS(stringifyParams(params)), },
+			{ queryKey: CUSTOMER_KEYS.GET_EMPLOYEE_CUSTOMERS(stringifyParams(params)) },
+			{ queryKey: CUSTOMER_KEYS.GET_ALL_CUSTOMERS(stringifyParams(params)) },
+		]);
+	};
 
 	const handleSubmit = async (data) => {
 		const reqBody = {
@@ -28,8 +37,7 @@ function TransferModal({ isOpen, onClose, selectionState, cancelSelection, custo
 
 		if (response.success) {
 			toast.success(response.message);
-			queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_ALL_CUSTOMERS() });
-			queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS() });
+			syncData()
 			cancelSelection();
 			onClose();
 		}

@@ -13,14 +13,9 @@ import CUSTOMER_KEYS from "../../../api/customers/keys";
 import { stringifyParams } from "../../../utils/utils";
 import { useLocation, useParams, useSearchParams } from "react-router";
 import TransferModal from "./TransferModal";
-import ArrowSyncIcon from "../../../assets/icons/arrow-sync.svg?react"
+import ArrowSyncIcon from "../../../assets/icons/arrow-sync.svg?react";
 
-function SelectionState({
-	selection,
-	customersParams,
-	customerQuery: useCutomerQuery,
-	queryOptions,
-}) {
+function SelectionState({ selection, customersParams, useCustomerQuery, queryOptions }) {
 	const { cancelSelection, selectionState } = selection;
 	const { params } = customersParams;
 
@@ -34,7 +29,9 @@ function SelectionState({
 	const [isDeleteModalOpen, toggleIsDeleteModalOpen] = useToggle(false);
 	const { mutateAsync: mutateDelete, isPending } = useDeleteManyCustomers();
 
-	const { data } = useCutomerQuery(stringifyParams(params), ...queryOptions, { refetchOnMount: false });
+	const { data } = useCustomerQuery(stringifyParams(params), ...queryOptions, {
+		refetchOnMount: false,
+	});
 	const { totalCustomers } = data || {};
 
 	const selectionCount =
@@ -42,19 +39,25 @@ function SelectionState({
 			? totalCustomers - selectionState.excludedIds.length
 			: selectionState.selectedIds.length;
 
+	const syncData = () => {
+		queryClient.invalidateQueries([
+			{ queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS(stringifyParams(params)), },
+			{ queryKey: CUSTOMER_KEYS.GET_EMPLOYEE_CUSTOMERS(stringifyParams(params)) },
+			{ queryKey: CUSTOMER_KEYS.GET_ALL_CUSTOMERS(stringifyParams(params)) },
+		]);
+	};
+
 	const deleteCustomers = async () => {
 		const response = await mutateDelete({
 			...selectionState,
 			employeeId,
-      params: stringifyParams(params),
-			segment: location.pathname.startsWith("/admin/customers") ? "all" : "user"
+			params: stringifyParams(params),
+			segment: location.pathname.startsWith("/admin/customers") ? "all" : "user",
 		});
 
 		if (response.success) {
 			toast.success(response.message);
-			queryClient.invalidateQueries({
-				queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS(stringifyParams(params)),
-			});
+      syncData()
 			searchParams.delete("page");
 			setSearchParams(searchParams);
 			toggleIsDeleteModalOpen();
@@ -116,8 +119,8 @@ function SelectionState({
 					isOpen={isTransferModalOpen}
 					onClose={toggleIsTransferModalOpen}
 					selectionState={selection.selectionState}
-          cancelSelection={cancelSelection}
-          customersParams={stringifyParams(params)}
+					cancelSelection={cancelSelection}
+					customersParams={stringifyParams(params)}
 				/>
 			)}
 		</div>
