@@ -26,6 +26,7 @@ import EmployeesPage from "./components/pages/admin/employees/EmployeesPage";
 import EmployeeProfile from "./components/pages/admin/employee-profile/EmployeeProfile";
 import AdminCustomersPage from "./components/pages/admin/customers/CustomersPage";
 import EmployeeCustomersPage from "./components/pages/admin/employee-customers/EmployeeCustomersPage";
+import NotFoundPage from "./components/pages/public/not-found/NotFoundPage";
 
 async function sessionLoader() {
 	const result = await AUTH_SERVICES.checkSession();
@@ -131,10 +132,10 @@ const adminRoutes = [
 			</QueryBoundary>
 		),
 	},
-  {
-    path: "/admin/employees/:employeeId/customers",
-    element: <EmployeeCustomersPage />
-  }
+	{
+		path: "/admin/employees/:employeeId/customers",
+		element: <EmployeeCustomersPage />,
+	},
 ];
 
 const router = createBrowserRouter([
@@ -165,6 +166,10 @@ const router = createBrowserRouter([
 						children: adminRoutes,
 					},
 				],
+			},
+			{
+				path: "*",
+				element: <NotFoundPage />,
 			},
 		],
 	},

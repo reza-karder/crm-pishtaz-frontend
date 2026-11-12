@@ -12,6 +12,7 @@ function WithAuth({ role }) {
 	}
 
 	if (result.user.role !== role) {
+    console.log(role);
     const path = role === "admin" ? "/" : "/admin";
 		return <Navigate to={path}  replace />;
 	}
