@@ -10,7 +10,7 @@ import { useGetCustomerProfile } from "../../../../../api/customers/queries";
 import useToggle from "../../../../../hooks/useToggle";
 import CustomerModal from "../../../../module/customer-modal/CustomerModal";
 import DeleteModal from "../../../../ui/delete-modal/DeleteModal";
-import { useAddCustomerProduct, useDeleteCustomer } from "../../../../../api/customers/mutations";
+import { useAddCustomerProduct, useDeleteCustomer, useSendSignleSms } from "../../../../../api/customers/mutations";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import CUSTOMER_KEYS from "../../../../../api/customers/keys";
@@ -20,6 +20,7 @@ import { useGetProducts } from "../../../../../api/products/queries";
 import ProductModal from "../../../../module/customer-modal/products-tab/ProductModal";
 import CallModal from "../../../../module/customer-modal/calls-tab/CallModal";
 import { useAddCall } from "../../../../../api/call/mutations";
+import SmsModal from "../../../../module/sms-modal/SmsModal";
 
 function Actions() {
 	const [isEditModalOpen, toggleIsEditModalOpen] = useToggle(false);
@@ -27,6 +28,7 @@ function Actions() {
 	const [isTransferModalOpen, toggleIsTransferModalOpen] = useToggle(false);
 	const [isProductModalOpen, toggleIsProductModalOpen] = useToggle(false);
 	const [isCallModalOpen, toggleIsCallModalOpen] = useToggle(false);
+	const [isSmsModalOpen, toggleIsSmsModalOpen] = useToggle(false);
 
 	const { customerId } = useParams();
 	const navigate = useNavigate();
@@ -35,6 +37,7 @@ function Actions() {
 	const { mutateAsync: mutateDelete, isPending: isPendingDelete } = useDeleteCustomer();
 	const { mutateAsync: mutateAddProduct, isPending: isPendingProduct } = useAddCustomerProduct();
 	const { mutateAsync: mutateAddCall, isPending: isPendingCall } = useAddCall();
+  const { mutateAsync: mutateSendSms, isPending: isPendingSms } = useSendSignleSms()
 	const { data: productsData } = useGetProducts();
 
 	const { data } = useGetCustomerProfile(customerId);
@@ -74,6 +77,18 @@ function Actions() {
 		toggleIsCallModalOpen();
 	};
 
+  const sendSms = async (smsData) => {
+    const response = await mutateSendSms({ content: smsData.content, customerId })
+
+    if(!response.success) {
+      toast.error(response.message)
+    } else {
+      toast.success(response.message)
+      queryClient.invalidateQueries({ queryKey: CUSTOMER_KEYS.GET_CUSTOMER_PROFILE(customerId) });
+      toggleIsSmsModalOpen()
+    }
+  }
+
 	return (
 		<div className={styles.actions}>
 			<StatusSwitch />
@@ -96,7 +111,13 @@ function Actions() {
 				>
 					محصول جدید
 				</Button>
-				<Button size="small" IconStart={MessageIcon} variant="outlined" color="normal">
+				<Button
+					size="small"
+					IconStart={MessageIcon}
+					variant="outlined"
+					color="normal"
+					onClick={toggleIsSmsModalOpen}
+				>
 					پیامک
 				</Button>
 				<Button
@@ -169,6 +190,8 @@ function Actions() {
 					loading={isPendingCall}
 				/>
 			)}
+
+			{isSmsModalOpen && <SmsModal isOpen={isSmsModalOpen} onClose={toggleIsSmsModalOpen} onSubmit={sendSms} isPending={isPendingSms} />}
 		</div>
 	);
 }

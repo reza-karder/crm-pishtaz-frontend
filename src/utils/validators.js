@@ -150,6 +150,10 @@ const UserMessageSchema = yup.object({
   content: yup.string().required("متن پیام اجباری است")
 })
 
+const smsSchema = yup.object({
+  content: yup.string().required("متن پیام الزامی است")
+})
+
 export {
 	signinSchema,
 	customerSchema,
@@ -164,5 +168,6 @@ export {
 	deleteEmployeeSchema,
   editEmployeeFormSchema,
   UserMessageSchema,
-  customerWithEmployeeSchema
+  customerWithEmployeeSchema,
+  smsSchema
 };

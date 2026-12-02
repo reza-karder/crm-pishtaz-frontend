@@ -12,7 +12,8 @@ const CUSTOMER_SERVICES = {
   addProduct: ({ customerId, productData }) => axiosClient.post(`/customers/${customerId}/products`, productData),
   getAllCustomers: (params) => axiosClient(`/customers?${params}`),
   getEmployeeCustomers: (params, employeeId) => axiosClient.get(`/customers/users/${employeeId}?${params}`),
-  transferMany: (data) => axiosClient.post(`/customers/transfer-many?${data.params}`, data)
+  transferMany: (data) => axiosClient.post(`/customers/transfer-many?${data.params}`, data),
+  sendSignleSms: (data) => axiosClient.post(`/customers/${data.customerId}/send-sms`, { content: data.content })
 }
 
 export default CUSTOMER_SERVICES
