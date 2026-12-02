@@ -7,7 +7,7 @@ import EmptyState from "../../../../common/empty-state/EmptyState";
 function ProductsTab() {
 	const params = useParams();
 
-	const { data } = useGetCustomerProfile(params.customerId, { refetchOnMount: true });
+	const { data } = useGetCustomerProfile(params.customerId, { refetchOnMount: false });
 	const { products } = data?.customer || {};
 
 	const purchasedProducts = products.filter((product) => product.type === "purchased");

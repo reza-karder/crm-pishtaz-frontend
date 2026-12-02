@@ -12,11 +12,12 @@ import useDocumentTitle from "../../../../hooks/useDocumentTitle";
 import { useNavigate, useParams } from "react-router";
 import { useGetCustomerProfile } from "../../../../api/customers/queries";
 import EmptyState from "../../../common/empty-state/EmptyState";
+import SmsTab from "./sms-tab/SmsTab";
 
 const TAB_ITEMS = [
 	{ title: "محصولات", id: "products", Component: ProductsTab },
 	{ title: "تماس ها", id: "calls", Component: CallsTab },
-	{ title: "پیام ها", id: "messages", Component: () => null },
+	{ title: "پیام ها", id: "messages", Component: SmsTab },
 ];
 
 function CustomerProfile() {

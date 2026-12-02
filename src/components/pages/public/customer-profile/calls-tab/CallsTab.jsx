@@ -7,7 +7,7 @@ import { getResolvedCalls, getScheduledCalls, getUnresolvedCalls } from "../../.
 function CallsTab() {
   const params = useParams();
 
-	const { data } = useGetCustomerProfile(params.customerId, { refetchOnMount: true });
+	const { data } = useGetCustomerProfile(params.customerId, { refetchOnMount: false });
 	const { calls } = data?.customer || {};
 
 

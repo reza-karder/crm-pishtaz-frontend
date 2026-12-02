@@ -1,0 +1,38 @@
+.card {
+  padding: 16px;
+  border: 1px solid var(--clr-border);
+  border-right: 10px solid var(--clr-primary-soft);
+  border-radius: 12px ;
+  background-color: var(--clr-white) 
+}
+
+.card + .card {
+  margin-block-start: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sender {
+  display: flex;
+  column-gap: 8px;
+  align-items: center;
+}
+
+.sender_name {
+  margin-block-start: 2px;
+  font-weight: 500;
+  font-size: var(--fs-base);
+}
+
+.date {
+  font-size: var(--fs-sm);
+}
+
+.content {
+  margin-block-start: 8px;
+  font-size: var(--fs-sm);
+}
