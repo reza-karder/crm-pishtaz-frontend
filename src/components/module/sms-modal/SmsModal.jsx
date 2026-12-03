@@ -26,7 +26,7 @@ function SmsModal({ isOpen, onClose, onSubmit, isPending }) {
 				</FormField>
 			</ModalBody>
 			<ModalFooter>
-				<Button isPending={isPending} onClick={handleSubmit} disabled={!dirty}>
+				<Button loading={isPending} onClick={handleSubmit} disabled={!dirty}>
 					ارسال
 				</Button>
 				<Button variant="outlined" onClick={onClose}>

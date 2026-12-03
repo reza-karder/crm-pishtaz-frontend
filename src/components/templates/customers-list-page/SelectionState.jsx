@@ -6,7 +6,7 @@ import MessageIcon from "../../../assets/icons/message.svg?react";
 import CrossIcon from "../../../assets/icons/cross.svg?react";
 import useToggle from "../../../hooks/useToggle";
 import DeleteModal from "../../ui/delete-modal/DeleteModal";
-import { useDeleteManyCustomers } from "../../../api/customers/mutations";
+import { useDeleteManyCustomers, useSendManySms } from "../../../api/customers/mutations";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import CUSTOMER_KEYS from "../../../api/customers/keys";
@@ -14,6 +14,7 @@ import { stringifyParams } from "../../../utils/utils";
 import { useLocation, useParams, useSearchParams } from "react-router";
 import TransferModal from "./TransferModal";
 import ArrowSyncIcon from "../../../assets/icons/arrow-sync.svg?react";
+import SmsModal from "../../module/sms-modal/SmsModal";
 
 function SelectionState({ selection, customersParams, useCustomerQuery, queryOptions }) {
 	const { cancelSelection, selectionState } = selection;
@@ -25,8 +26,10 @@ function SelectionState({ selection, customersParams, useCustomerQuery, queryOpt
 	const { employeeId } = useParams();
 
 	const [isTransferModalOpen, toggleIsTransferModalOpen] = useToggle(false);
-
+	const [isSmsModalOpen, toggleIsSmsModalOpen] = useToggle(false);
 	const [isDeleteModalOpen, toggleIsDeleteModalOpen] = useToggle(false);
+
+	const { mutateAsync: mutateSendSms, isPending: isPendingSms } = useSendManySms();
 	const { mutateAsync: mutateDelete, isPending } = useDeleteManyCustomers();
 
 	const { data } = useCustomerQuery(stringifyParams(params), ...queryOptions, {
@@ -41,7 +44,7 @@ function SelectionState({ selection, customersParams, useCustomerQuery, queryOpt
 
 	const syncData = () => {
 		queryClient.invalidateQueries([
-			{ queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS(stringifyParams(params)), },
+			{ queryKey: CUSTOMER_KEYS.GET_USER_CUSTOMERS(stringifyParams(params)) },
 			{ queryKey: CUSTOMER_KEYS.GET_EMPLOYEE_CUSTOMERS(stringifyParams(params)) },
 			{ queryKey: CUSTOMER_KEYS.GET_ALL_CUSTOMERS(stringifyParams(params)) },
 		]);
@@ -57,12 +60,27 @@ function SelectionState({ selection, customersParams, useCustomerQuery, queryOpt
 
 		if (response.success) {
 			toast.success(response.message);
-      syncData()
+			syncData();
 			searchParams.delete("page");
 			setSearchParams(searchParams);
 			toggleIsDeleteModalOpen();
 			cancelSelection();
 		}
+	};
+
+	const sendSms = async ({ content }) => {
+		const response = await mutateSendSms({
+			...selectionState,
+			content,
+			employeeId,
+			params: stringifyParams(params),
+			segment: location.pathname.startsWith("/admin/customers") ? "all" : "user",
+		});
+
+    if(response.success) {
+      toast.success(response.message)
+      toggleIsSmsModalOpen()
+    }
 	};
 
 	return (
@@ -87,7 +105,7 @@ function SelectionState({ selection, customersParams, useCustomerQuery, queryOpt
 				>
 					انتقال
 				</Button>
-				<Button size="small" IconStart={MessageIcon} variant="soft">
+				<Button size="small" IconStart={MessageIcon} variant="soft" onClick={toggleIsSmsModalOpen}>
 					ارسال پیام
 				</Button>
 				<Button
@@ -121,6 +139,15 @@ function SelectionState({ selection, customersParams, useCustomerQuery, queryOpt
 					selectionState={selection.selectionState}
 					cancelSelection={cancelSelection}
 					customersParams={stringifyParams(params)}
+				/>
+			)}
+
+			{isSmsModalOpen && (
+				<SmsModal
+					isOpen={isSmsModalOpen}
+					onClose={toggleIsSmsModalOpen}
+					isPending={isPendingSms}
+					onSubmit={sendSms}
 				/>
 			)}
 		</div>

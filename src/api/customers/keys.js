@@ -11,7 +11,8 @@ const CUSTOMER_KEYS = {
   GET_ALL_CUSTOMERS: (...options) => ["customers", "all", ...options],
   GET_EMPLOYEE_CUSTOMERS: (...options) => ["customers", "employee",...options],
   TRANSFER_MANY: ["customers", "transfer", "many"],
-  SEND_SINGLE_SMS: ["customer", "sms"]
+  SEND_SINGLE_SMS: ["customer", "sms"],
+  SEND_MANY_SMS: ["custoemrs", "sms", "many"]
 }
 
 export default CUSTOMER_KEYS

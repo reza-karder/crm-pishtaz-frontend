@@ -11,7 +11,7 @@ function SmsTab() {
 		<div className={styles.wrapper}>
 			<ul>
 				{data.customer.sms?.reverse().map((sms) => (
-					<SmsCard {...sms} />
+					<SmsCard key={sms._id} {...sms} />
 				))}
 			</ul>
 		</div>

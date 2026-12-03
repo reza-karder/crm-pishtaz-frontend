@@ -65,6 +65,13 @@ const useSendSignleSms = () => {
   })
 }
 
+const useSendManySms = () => {
+  return useMutation({
+    mutationFn: CUSTOMER_SERVICES.sendManySms,
+    mutationKey: CUSTOMER_KEYS.SEND_MANY_SMS
+  })
+}
+
 export {
 	useCreateCustomer,
 	useEditCustomer,
@@ -74,5 +81,6 @@ export {
   useToggleCustomerStatus,
   useAddCustomerProduct,
   useTransferManyCustomers,
-  useSendSignleSms
+  useSendSignleSms,
+  useSendManySms
 };
